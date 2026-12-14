@@ -71,6 +71,7 @@ $(function () {
 
   let tomorrow = new Date();
   tomorrow.setDate(tomorrow.getDate() + 2);
+  while (tomorrow.getDay() === 0 || tomorrow.getDay() === 6) tomorrow.setDate(tomorrow.getDate() + 1);
 
   $(".secao-agendamento > .filter > .data input").datepicker({
     dateFormat: "dd/mm/yy",
@@ -116,7 +117,8 @@ $(function () {
     ],
     minDate: tomorrow,
     beforeShowDay: (data) => {
-      return [!data.toDateString().includes("Sun")];
+      const dataTexto = data.toDateString();
+      return [!dataTexto.includes("Sun") && !dataTexto.includes("Sat")];
     },
     onSelect: async () => {
       const orderForm = vtexjs.checkout.orderForm;
@@ -508,10 +510,11 @@ $(function () {
 
     function removeUltimoHorario(store) {
       const horarioLimiteTarde = 17;
+      const horarioLimiteTardeEscala5x2 = 18;
       const horarioLimiteManha = 11;
       const quantidadeDeHorarios = Number(store.Horarios.length);
       const ultimoHorario = store.Horarios[quantidadeDeHorarios - 1].HoraInicial.split("T");
-      if(ultimoHorario[1].startsWith(horarioLimiteTarde) || ultimoHorario[1].startsWith(horarioLimiteManha))
+      if(ultimoHorario[1].startsWith(horarioLimiteTarde) || ultimoHorario[1].startsWith(horarioLimiteTardeEscala5x2) || ultimoHorario[1].startsWith(horarioLimiteManha))
         store.Horarios.pop();
     }
 
