@@ -142,6 +142,7 @@
         }
         let s = new Date();
         s.setDate(s.getDate() + 2),
+          (function () { for (; 0 === s.getDay() || 6 === s.getDay(); ) s.setDate(s.getDate() + 1); })(),
           $(".secao-agendamento > .filter > .data input").datepicker({
             dateFormat: "dd/mm/yy",
             dayNames: [
@@ -194,7 +195,7 @@
               "Dez",
             ],
             minDate: s,
-            beforeShowDay: (e) => [!e.toDateString().includes("Sun") || !e.toLocaleDateString() === "04/06/2026"],
+            beforeShowDay: (e) => [!e.toDateString().includes("Sun") && !e.toDateString().includes("Sat") && e.toLocaleDateString() !== "04/06/2026"],
             async onSelect() {
               let e = vtexjs.checkout.orderForm;
               u(
@@ -398,6 +399,7 @@
                         s.Horarios[l - 1].HoraInicial.split("T"))[1].startsWith(
                         17
                       ) ||
+                        c[1].startsWith(18) ||
                         c[1].startsWith(11)) &&
                         s.Horarios.pop());
                     let p,
